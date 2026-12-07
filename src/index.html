@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pix Bank Demo — DelPix | Seu Pix. Sem Fronteiras.</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- DEMO banner: fixed on every screen -->
+<div class="demo-banner" role="alert">
+  <strong>DEMO</strong>
+  <span>Ambiente DEMO para testes — moeda virtual DELPIX, sem valor real, sem dinheiro de verdade e sem ligação com o Pix do Banco Central.</span>
+</div>
+
+<!-- ===================== PRESENTATION ===================== -->
+<section id="presentation" class="screen">
+  <header class="pres-header">
+    <div class="logo"><span class="logo-d">D</span> DelPix <span class="demo-badge">DEMO</span></div>
+    <button class="btn btn-ghost" onclick="showScreen('login')">Entrar</button>
+  </header>
+  <div class="pres-hero">
+    <div class="globe" aria-hidden="true"></div>
+    <h1><span class="logo-d big">D</span> DelPix</h1>
+    <p class="slogan">Seu Pix. Sem Fronteiras.</p>
+    <p class="pres-desc">Banco de testes com a moeda virtual <strong>DELPIX</strong>: crie sua conta, cadastre chaves Pix, emita QR Code no padrão BR Code e envie DELPIX para outros usuários — tudo simulado, para testes.</p>
+    <div class="pres-actions">
+      <button class="btn btn-primary" onclick="enterDemo()">▶ Entrar na demonstração</button>
+      <button class="btn btn-outline" onclick="showScreen('login')">Ver a aplicação rodando</button>
+    </div>
+    <div class="pres-features">
+      <div class="feature"><span>🔑</span><h3>Chaves Pix</h3><p>CPF, e-mail, telefone ou aleatória.</p></div>
+      <div class="feature"><span>📷</span><h3>QR Code</h3><p>BR Code com copia e cola para receber.</p></div>
+      <div class="feature"><span>↗</span><h3>Enviar DELPIX</h3><p>Transferências entre usuários, com comprovante.</p></div>
+      <div class="feature"><span>📊</span><h3>Saldo e extrato</h3><p>Histórico completo de transações.</p></div>
+    </div>
+    <p class="pres-note">Como funciona: Apresentação → Login → Dashboard → Enviar Pix → Comprovante. Veja <a href="../docs/demo-flow.md">docs/demo-flow.md</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="login" class="screen hidden">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="globe" aria-hidden="true"></div>
+      <h1><span class="logo-d big">D</span> DelPix</h1>
+      <p class="slogan">Seu Pix. Sem Fronteiras.</p>
+    </div>
+    <div class="login-card">
+      <h2>Bem-vindo ao <span class="green">Del Pix</span></h2>
+      <p class="muted">Acesse sua conta com segurança</p>
+      <label>E-mail ou CPF
+        <input id="login-id" type="text" placeholder="E-mail ou CPF" autocomplete="username">
+      </label>
+      <label>Senha
+        <span class="pwd-row">
+          <input id="login-pass" type="password" placeholder="Senha" autocomplete="current-password">
+          <button type="button" class="eye" onclick="togglePassword('login-pass', this)" aria-label="Mostrar senha">👁</button>
+        </span>
+      </label>
+      <div class="login-row">
+        <label class="check"><input type="checkbox" checked> Lembrar-me</label>
+        <a href="#" onclick="return demoAlert('Recuperação de senha desativada no ambiente DEMO.')">Esqueceu a senha?</a>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()">➜ Entrar</button>
+      <div class="divider">ou</div>
+      <button class="btn btn-outline btn-block" onclick="enterDemo()">▦ Entrar com QR Code</button>
+      <p class="muted center">Não tem uma conta? <a href="#" onclick="showScreen('register'); return false;">Cadastre-se agora</a></p>
+      <p class="secure">🛡 Conexão segura e criptografada 🔒</p>
+      <button class="btn btn-ghost btn-block" onclick="showScreen('presentation')">← Voltar para a apresentação</button>
+      <p id="login-error" class="error hidden"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REGISTER ===================== -->
+<section id="register" class="screen hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <h2>Criar conta <span class="demo-badge">DEMO</span></h2>
+      <p class="muted">Conta de testes — nenhum dado real é enviado a lugar nenhum.</p>
+      <label>Nome completo <input id="reg-name" type="text" placeholder="Ex.: Josué Luiz Flores"></label>
+      <label>E-mail <input id="reg-email" type="email" placeholder="voce@email.com"></label>
+      <label>Senha <input id="reg-pass" type="password" placeholder="Senha de teste"></label>
+      <button class="btn btn-primary btn-block" onclick="doRegister()">Criar conta DEMO</button>
+      <p id="reg-error" class="error hidden"></p>
+      <button class="btn btn-ghost btn-block" onclick="showScreen('login')">← Voltar ao login</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section id="dashboard" class="screen hidden">
+  <div class="dash">
+    <aside class="sidebar">
+      <div class="logo"><span class="logo-d">D</span> DelPix <span class="demo-badge">DEMO</span></div>
+      <nav>
+        <button class="nav-item active" data-view="home" onclick="switchView('home', this)">🏠 Dashboard</button>
+        <button class="nav-item" data-view="send" onclick="switchView('send', this)">➤ Enviar Pix</button>
+        <button class="nav-item" data-view="receive" onclick="switchView('receive', this)">⬇ Receber Pix</button>
+        <button class="nav-item" data-view="qrcode" onclick="switchView('qrcode', this)">▦ Meu QR Code</button>
+        <button class="nav-item" data-view="history" onclick="switchView('history', this)">🕐 Histórico</button>
+        <button class="nav-item" data-view="profile" onclick="switchView('profile', this)">👤 Perfil</button>
+        <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">⚙ Configurações</button>
+        <button class="nav-item" onclick="showScreen('presentation')">📣 Apresentação</button>
+      </nav>
+      <button class="nav-item logout" onclick="logout()">↩ Sair</button>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-top">
+        <h2>Pix Bank Demo <span class="demo-badge">DEMO</span></h2>
+        <div class="dash-user">
+          <span class="bell" title="Notificações DEMO">🔔<span class="bell-dot">3</span></span>
+          <span class="avatar" id="top-avatar">JL</span>
+          <span><strong id="top-name">—</strong><br><small id="top-email" class="muted">—</small></span>
+        </div>
+      </header>
+
+      <!-- HOME VIEW -->
+      <div id="view-home" class="view">
+        <div class="balance-card">
+          <div>
+            <p class="muted">💼 Saldo Disponível</p>
+            <h2><span id="balance">R$ 0,00</span> <button class="eye" onclick="toggleBalance()" aria-label="Ocultar saldo">👁</button></h2>
+            <p class="up">↑ +12,5% em relação ao mês anterior</p>
+          </div>
+          <canvas id="chart" width="420" height="110" aria-label="Gráfico de saldo"></canvas>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="switchView('send')">➤ Enviar Pix</button>
+          <button class="btn btn-primary" onclick="switchView('receive')">⬇ Receber Pix</button>
+          <button class="btn btn-outline" onclick="switchView('qrcode')">▦ Meu QR Code</button>
+          <button class="btn btn-outline" onclick="addTestCredit()">＋ Adicionar crédito de teste</button>
+        </div>
+        <div class="dash-grid">
+          <div class="card">
+            <h3>🕐 Últimas Transações <a href="#" onclick="switchView('history'); return false;">Ver todas →</a></h3>
+            <ul id="tx-list" class="tx-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Seu Perfil <a href="#" onclick="switchView('profile'); return false;">Editar</a></h3>
+            <div class="profile-box">
+              <span class="avatar big" id="profile-avatar">JL</span>
+              <strong id="profile-name">—</strong>
+              <span id="profile-email" class="muted">—</span>
+              <p>Chave Pix<br><strong id="profile-key">—</strong></p>
+              <p>Tipo de Chave<br><span id="profile-key-type" class="muted">—</span></p>
+            </div>
+            <div class="secure-card">🛡 <strong>DelPix é seguro!</strong><br>Suas transações protegidas com tecnologia de ponta.<br><button class="btn btn-primary btn-small" onclick="demoAlert('Ambiente DEMO: nenhuma transação real é processada.')">Saiba mais</button></div>
+          </div>
+        </div>
+        <div class="banner-bottom">⚡ <strong>Pix ainda mais rápido com a tecnologia DelPix.</strong><br>Envie, receba e gerencie suas transações de forma simples e segura.</div>
+      </div>
+
+      <!-- SEND VIEW -->
+      <div id="view-send" class="view hidden">
+        <div class="card">
+          <h3>Enviar Pix <span class="demo-badge">DEMO</span></h3>
+          <label>Chave Pix do destinatário
+            <input id="send-key" type="text" placeholder="E-mail, CPF, telefone ou chave aleatória" list="known-keys">
+            <datalist id="known-keys"></datalist>
+          </label>
+          <label>Valor (DELPIX) <input id="send-amount" type="number" min="0.01" step="0.01" placeholder="150,00"></label>
+          <label>Descrição <input id="send-desc" type="text" placeholder="Ex.: Pagamento de teste"></label>
+          <button class="btn btn-primary btn-block" onclick="doSend()">Enviar DELPIX</button>
+          <p id="send-error" class="error hidden"></p>
+          <div id="receipt" class="receipt hidden"></div>
+        </div>
+      </div>
+
+      <!-- RECEIVE VIEW -->
+      <div id="view-receive" class="view hidden">
+        <div class="card">
+          <h3>Receber Pix <span class="demo-badge">DEMO</span></h3>
+          <p class="muted">Cadastre uma chave Pix de recebimento e gere o QR Code.</p>
+          <label>Tipo de chave
+            <select id="key-type">
+              <option value="email">E-mail</option>
+              <option value="cpf">CPF</option>
+              <option value="phone">Telefone</option>
+              <option value="random">Aleatória</option>
+            </select>
+          </label>
+          <label>Valor da chave <input id="key-value" type="text" placeholder="Ex.: voce@email.com"></label>
+          <button class="btn btn-primary" onclick="addPixKey()">Cadastrar chave Pix</button>
+          <ul id="key-list" class="key-list"></ul>
+          <p id="key-error" class="error hidden"></p>
+        </div>
+      </div>
+
+      <!-- QR VIEW -->
+      <div id="view-qrcode" class="view hidden">
+        <div class="card center">
+          <h3>Meu QR Code <span class="demo-badge">DEMO</span></h3>
+          <p class="muted">Escaneie para receber DELPIX (ambiente de testes).</p>
+          <label>Chave para o QR Code
+            <select id="qr-key-select" onchange="renderQR()"></select>
+          </label>
+          <label>Valor (opcional, DELPIX) <input id="qr-amount" type="number" min="0" step="0.01" placeholder="0,00" onchange="renderQR()"></label>
+          <div id="qr-box" class="qr-box">Cadastre uma chave Pix para gerar o QR Code.</div>
+          <p class="muted">Copia e cola (payload BR Code):</p>
+          <textarea id="qr-payload" readonly rows="3" onclick="this.select()"></textarea>
+          <button class="btn btn-outline" onclick="copyPayload()">Copiar payload</button>
+        </div>
+      </div>
+
+      <!-- HISTORY VIEW -->
+      <div id="view-history" class="view hidden">
+        <div class="card">
+          <h3>Histórico <span class="demo-badge">DEMO</span></h3>
+          <ul id="tx-list-full" class="tx-list"></ul>
+        </div>
+      </div>
+
+      <!-- PROFILE VIEW -->
+      <div id="view-profile" class="view hidden">
+        <div class="card">
+          <h3>Perfil</h3>
+          <p><strong>Nome:</strong> <span id="profile-name-2">—</span></p>
+          <p><strong>E-mail:</strong> <span id="profile-email-2">—</span></p>
+          <p><strong>Saldo:</strong> <span id="profile-balance">—</span> DELPIX (virtual, testes)</p>
+          <button class="btn btn-outline" onclick="resetDemo()">Redefinir dados DEMO</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div id="view-settings" class="view hidden">
+        <div class="card">
+          <h3>Configurações</h3>
+          <p class="muted">Ambiente DEMO: os dados ficam apenas no seu navegador (localStorage). Nada é enviado a servidores e nenhum dinheiro real é movimentado.</p>
+          <label class="check"><input type="checkbox" checked> Mostrar saldo na tela inicial</label><br>
+          <label class="check"><input type="checkbox" checked> Notificações de teste</label>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<footer class="footer">
+  Pix Bank Demo — ambiente DEMO para testes. DELPIX é moeda virtual, sem valor real, sem dinheiro de verdade e sem ligação com o Pix do Banco Central.
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
