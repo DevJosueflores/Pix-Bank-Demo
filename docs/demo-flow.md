@@ -4,6 +4,10 @@
 
 Este é o roteiro da demonstração ao vivo do Pix Bank Demo — a mesma sequência que a animação da página de apresentação simula (como se fosse um vídeo, mas com a aplicação rodando de verdade) e que qualquer pessoa pode repetir no app.
 
+![Demonstração ao vivo em loop — DelPix Demo](../assets/demo.gif)
+
+*O GIF acima foi gravado do aplicativo real (src/index.html) mostrando o fluxo completo em loop.*
+
 ## Roteiro
 
 ### 1. Apresentação

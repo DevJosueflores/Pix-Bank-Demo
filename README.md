@@ -27,6 +27,12 @@ O **Pix Bank Demo** é um banco de testes com moeda virtual própria, a **DELPIX
 
 ## 🖥️ Demonstração ao vivo / Live demo
 
+![Demonstração ao vivo em loop — DelPix Demo](assets/demo.gif)
+
+*Demonstração ao vivo em loop — DelPix Demo: apresentação → login → dashboard → Enviar Pix → comprovante. Gravada do aplicativo real, mostrando o sistema funcionando como se alguém estivesse usando.*
+
+[▶ Entrar na demonstração — rodar o app local](src/index.html)
+
 A aplicação roda em tempo real. O fluxo demonstrado é:
 
 **Apresentação → Login → Dashboard → Enviar Pix → Comprovante**
